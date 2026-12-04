@@ -17,9 +17,9 @@ Canonical URL: https://nexoradigitalagency.com.br/ (`www` redirects to the apex)
 ## Source
 
 - Isolate path: `website/`
-- Isolate branch: `feature/ord-nda-2026-0038-house-slogan-hero-slider`
-- Isolate SHA: `7a32e18`
-- Built: 2026-09-17 (America/Sao_Paulo)
+- Isolate branch: `master`
+- Isolate SHA: `2eb3a1d` (`v0.4.0`)
+- Built: 2026-12-04 (America/Sao_Paulo)
 
 ## DNS
 
