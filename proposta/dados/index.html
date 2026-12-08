@@ -125,9 +125,24 @@ Li e concordo com a política de privacidade e autorizo o uso destes dados para 
 
     event.preventDefault();
     const body = new FormData(form);
+    const fileInputs = [...form.querySelectorAll('input[type="file"]')];
+    const hasFiles = fileInputs.some((input) => input.files && input.files.length > 0);
+    for (const input of fileInputs) {
+      if (!input.files || !input.files.length) body.delete(input.name);
+    }
+    const url = hasFiles ? endpoint.replace("/ajax/", "/") : endpoint;
     try {
-      const res = await fetch(endpoint, { method: "POST", body, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("fail");
+      const res = await fetch(url, {
+        method: "POST",
+        body,
+        headers: hasFiles ? undefined : { Accept: "application/json" },
+      });
+      const payload = await res.text();
+      if (!res.ok || /unable to submit form/i.test(payload)) throw new Error("fail");
+      if (!hasFiles) {
+        const data = JSON.parse(payload);
+        if (String(data.success) !== "true") throw new Error("fail");
+      }
       status.textContent = "Dados enviados. Vamos ler e seguir com o setup e o contrato.";
       status.className = "form-status show ok";
       form.reset();
