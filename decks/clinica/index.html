@@ -795,43 +795,64 @@ ol.errs {
   @media (max-width: 800px) {
     html.one, html.one body { height: auto; min-height: 100%; overflow: auto; }
     html.one body { display: block; }
-    html.one .fit { width: 100% !important; height: auto !important; overflow: visible; }
+    html.one .fit { width: 100% !important; min-height: 100dvh; height: auto !important; overflow: visible; }
     .slide, .cover, .sum-b, .dense, .close-slide {
       display: flex;
       flex-direction: column;
       width: auto;
       height: auto;
-      min-height: 100%;
+      min-height: 100dvh;
       padding: 1.15rem 1.05rem 1.4rem;
       overflow: visible;
     }
     .plate:has(img[data-src$="placeholder.svg"]) { display: none; }
-    .plate {
-      order: 8;
+    .slide:has(.plate img:not([data-src$="placeholder.svg"])) {
       position: relative;
-      top: auto;
-      right: auto;
-      bottom: auto;
+      padding-bottom: 0;
+    }
+    .slide:has(.plate img:not([data-src$="placeholder.svg"])) .plate {
+      order: 2;
+      position: relative;
+      z-index: 1;
       width: 100%;
-      height: 12.5rem;
-      margin: 1rem 0 0;
+      height: auto;
+      margin: 20px 0 0;
+      pointer-events: none;
     }
     .slide .plate img {
+      display: block;
+      width: 100%;
+      height: auto;
       transform: none !important;
-      object-position: center center;
-      -webkit-mask-image: none;
-      mask-image: none;
+      object-fit: contain;
+      object-position: center top;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
+      mask-image:
+        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
     }
     .dra, .cover .dra, .opener-slide .dra, .sum-b .dra, .dense .dra, .close-slide .dra {
-      order: 9;
       position: relative;
-      right: auto;
-      bottom: auto;
-      width: 7.2rem;
+      z-index: 4;
+      width: 8.2rem;
       height: auto;
-      margin: 0.45rem 0 0 auto;
+      margin: 0.6rem 0 0 auto;
+      pointer-events: none;
     }
-    .dra img { max-height: 10rem; }
+    .slide:has(.plate img:not([data-src$="placeholder.svg"])) .dra {
+      position: absolute;
+      right: 0.15rem;
+      bottom: 0;
+      margin: 0;
+    }
+    .dra img {
+      max-height: 14.5rem;
+      object-position: center bottom;
+    }
     .plate-mark {
       order: 7;
       position: relative;
@@ -844,12 +865,7 @@ ol.errs {
       padding: 0.55rem;
     }
     .foot, .cover .foot, .sum-b .foot, .close-slide .foot {
-      order: 10;
-      position: relative;
-      left: auto;
-      right: auto;
-      bottom: auto;
-      margin-top: 1rem;
+      display: none;
     }
     h1, .cover h1, .sum-b h1, .dense h1, .close-slide h1, .opener h1 {
       font-size: 1.65rem;
@@ -860,7 +876,22 @@ ol.errs {
       font-size: 1.02rem;
       max-width: none;
     }
-    .logo { height: 1.7rem; }
+    .cover { align-items: center; text-align: center; }
+    .cover .logo { height: 2.7rem; margin-inline: auto; }
+    .cover .kicker, .cover .blank, .cover h1, .cover h2, .cover h3 { text-align: center; }
+    .cover .kicker { margin-top: 0.35rem; }
+    .cover h1 { margin-top: 0.4rem; font-size: 1.42rem; }
+    .cover h1.ink { margin-top: 0.28rem; }
+    .cover h2 { margin-top: 0.4rem; font-size: 1.08rem; }
+    .cover h3 { margin-top: 0.2rem; font-size: 0.95rem; }
+    .cover .dra {
+      position: relative;
+      align-self: flex-end;
+      width: auto;
+      height: auto;
+      margin: auto 0 0 auto;
+    }
+    .cover .dra img { max-height: 13.5rem; }
     .blank { font-size: 1.05rem; }
     .blank span { min-width: 0; width: 8rem; }
     ol.sum li, .sum-b ol.sum li {
@@ -885,8 +916,34 @@ ol.errs {
       right: auto;
       transform: none;
       margin-top: 0.8rem;
+      text-align: center;
+    }
+    .opener {
+      align-items: center;
+      width: 100%;
+      gap: 1rem;
     }
     .opener .modlab { font-size: 2.4rem; }
+    .opener .lock {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      width: 100%;
+    }
+    .opener .mark {
+      width: 6.6rem;
+      height: 6.6rem;
+    }
+    .opener h1 { text-align: center; }
+    .opener-slide .dra {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      height: auto;
+      margin: 0;
+    }
+    .opener-slide .dra img { max-height: 16rem; }
     .close .cta { font-size: 1rem; overflow-wrap: anywhere; }
   }
 </style>
@@ -910,11 +967,30 @@ ol.errs {
     fitBox.appendChild(slide);
     const width = 13.333 * 96;
     const height = 7.5 * 96;
+    const settle = () => {
+      const img = slide.querySelector('.plate img:not([data-src$="placeholder.svg"])');
+      if (!img) return;
+      img.style.maxHeight = "";
+      img.style.width = "";
+      img.style.maxWidth = "";
+      const root = document.scrollingElement;
+      const overflow = root.scrollHeight - root.clientHeight;
+      if (overflow <= 12) return;
+      const textBottom = Math.max(0, ...[...slide.querySelectorAll("h1, .trio, .lead, .note, ol.sum, .close, .kicker")].map((el) => el.getBoundingClientRect().bottom));
+      if (textBottom > root.clientHeight - 8) return;
+      const height = img.getBoundingClientRect().height;
+      const next = Math.max(120, height - overflow - 6);
+      if (height - next < 8) return;
+      img.style.maxHeight = next + "px";
+      img.style.width = "auto";
+      img.style.maxWidth = "100%";
+    };
     const fit = () => {
       if (narrow()) {
         fitBox.style.width = "100%";
         fitBox.style.height = "auto";
         slide.style.transform = "none";
+        settle();
         return;
       }
       const scale = Math.min(window.innerWidth / width, window.innerHeight / height);
@@ -924,6 +1000,9 @@ ol.errs {
       slide.style.transformOrigin = "top left";
     };
     fit();
+    slide.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("load", () => { if (narrow()) settle(); });
+    });
     window.addEventListener("resize", fit);
     window.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
