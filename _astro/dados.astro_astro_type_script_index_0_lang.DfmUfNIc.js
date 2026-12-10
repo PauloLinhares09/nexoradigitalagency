@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./passes.CJQX88gx.js";var n=`nexora-deck:clinica`,r=`nexora-deck:clinica:form-mail`;try{let i=sessionStorage.getItem(n);if(i&&!sessionStorage.getItem(r)){let n=JSON.parse(i).code||``;e(n)&&(sessionStorage.setItem(r,`1`),t(`form`,n))}}catch{}
