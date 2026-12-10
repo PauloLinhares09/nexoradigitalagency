@@ -108,8 +108,8 @@ body {
   mask-image: linear-gradient(to right, transparent 0, #000 1.33in);
 }
 .plate img.photo {
-  transform: translate(-0.43in, -0.58in) scale(2.3);
-  transform-origin: right center;
+  transform: translate(-0.95in, -0.58in) scale(1.15);
+  transform-origin: center center;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0, #000 1.33in, #000 calc(100% - 1.15in), transparent 100%),
     linear-gradient(to top, transparent 0, #000 1.05in);
@@ -120,67 +120,64 @@ body {
   mask-composite: intersect;
 }
 .plate img.photo.reports {
-  transform: translate(0.31in, -0.58in) scale(2.3);
+  transform: translate(-0.22in, -0.58in) scale(1.15);
 }
 .plate img.photo.criativos {
-  transform: translate(0.81in, -0.22in) scale(2.3);
+  transform: translate(0.28in, -0.22in) scale(1.15);
 }
 .plate img.photo.crm {
-  transform: translate(0.63in, -0.4in) scale(2.3);
+  transform: translate(0.1in, -0.4in) scale(1.15);
 }
 .plate img.photo.conversas {
-  transform: translate(0.87in, -0.28in) scale(2.3);
+  transform: translate(0.34in, -0.28in) scale(1.15);
 }
 .plate img.photo.wab {
-  transform: translate(0.85in, -0.32in) scale(2.3);
+  transform: translate(0.32in, -0.32in) scale(1.15);
 }
 .plate img.photo.dominio {
-  transform: translate(0.69in, -0.18in) scale(2.3);
+  transform: translate(0.16in, -0.18in) scale(1.15);
 }
 .plate img.photo.email {
-  transform: translate(0.27in, -0.06in) scale(2.2);
+  transform: translate(-0.08in, -0.06in) scale(1.1);
 }
 .plate img.photo.pagina {
-  transform: translate(0.1in, -0.16in) scale(2.08);
+  transform: translate(-0.04in, -0.16in) scale(1.04);
 }
 .plate img.photo.formulario {
-  transform: translate(0.26in, -0.28in) scale(2.16);
+  transform: translate(-0.02in, -0.28in) scale(1.08);
 }
 .plate img.photo.agenda {
-  transform: translate(0.48in, -0.2in) scale(2.24);
+  transform: translate(0.06in, -0.2in) scale(1.12);
 }
 .plate img.photo.funil {
-  transform: translate(-0.1in, -0.2in) scale(2);
+  transform: translate(-0.1in, -0.2in) scale(1);
 }
 .plate img.photo.rotina {
-  transform: translate(-0.4in, -0.16in) scale(1.92);
+  transform: translate(-0.26in, -0.16in) scale(0.96);
 }
 .plate img.photo.sdr {
-  transform: translate(-0.4in, -0.16in) scale(1.92);
+  transform: translate(-0.26in, -0.16in) scale(0.96);
 }
 .plate img.photo.organico {
-  transform: translate(-1.72in, -0.16in) scale(1.6);
+  transform: translate(-1.02in, -0.16in) scale(0.8);
 }
 .plate img.photo.painel {
-  transform: translate(-0.8in, -0.12in) scale(1.84);
+  transform: translate(-0.52in, -0.12in) scale(0.92);
 }
 .plate img.photo.muse {
-  transform: translate(-0.35in, 0.08in) scale(2.3);
+  transform: translate(-0.28in, 0.08in) scale(1.15);
   object-position: center center;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 1.7in, #000 calc(100% - 1.15in), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 1.7in, #000 100%),
     linear-gradient(to bottom, #000 0, #000 calc(100% - 0.35in), transparent 100%);
   mask-image:
-    linear-gradient(to right, transparent 0, #000 1.7in, #000 calc(100% - 1.15in), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 1.7in, #000 100%),
     linear-gradient(to bottom, #000 0, #000 calc(100% - 0.35in), transparent 100%);
 }
 .plate img.photo.metodo {
-  transform: translate(-1.26in, -0.12in) scale(1.68);
+  transform: translate(-0.7in, -0.12in) scale(0.84);
 }
 .kicker, h1, h2, h3, .lead, .logo, .blank, ol.sum, .note, .trio, .close, .opener { position: relative; z-index: 3; }
-.slide:has(img.photo) :is(.kicker, h1, h2, h3, .lead, .note, .trio, ol.sum, ol.errs) {
-  text-shadow: 0 0.012in 0.02in rgba(11, 18, 32, 0.9), 0 0 0.14in rgba(11, 18, 32, 0.75);
-}
 .kicker {
   font-family: "DM Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -851,38 +848,22 @@ ol.errs {
       z-index: 2;
       width: 100%;
       height: auto;
-      margin: 20px 0 0;
+      margin: 12px 0 0;
       pointer-events: none;
     }
     .slide .plate img.photo.muse {
       object-position: center top;
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
-        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
-      mask-image:
-        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
-        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
     }
     .slide .plate img {
       display: block;
       width: 100%;
+      max-width: none;
       height: auto;
       transform: none !important;
       object-fit: contain;
       object-position: center top;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
-        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
-      mask-image:
-        linear-gradient(to right, transparent 0, #000 14%, #000 58%, transparent 100%),
-        linear-gradient(to bottom, transparent 0, #000 22%, #000 100%);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .dra, .cover .dra, .opener-slide .dra, .sum-b .dra, .dense .dra, .close-slide .dra {
       position: relative;
@@ -896,6 +877,7 @@ ol.errs {
       position: absolute;
       right: 0.15rem;
       bottom: 0;
+      z-index: 3;
       margin: 0;
     }
     .dra img {
@@ -1030,17 +1012,6 @@ ol.errs {
       img.style.maxHeight = "";
       img.style.width = "";
       img.style.maxWidth = "";
-      const root = document.scrollingElement;
-      const overflow = root.scrollHeight - root.clientHeight;
-      if (overflow <= 12) return;
-      const textBottom = Math.max(0, ...[...slide.querySelectorAll("h1, .trio, .lead, .note, ol.sum, .close, .kicker")].map((el) => el.getBoundingClientRect().bottom));
-      if (textBottom > root.clientHeight - 8) return;
-      const height = img.getBoundingClientRect().height;
-      const next = Math.max(120, height - overflow - 6);
-      if (height - next < 8) return;
-      img.style.maxHeight = next + "px";
-      img.style.width = "auto";
-      img.style.maxWidth = "100%";
     };
     const fit = () => {
       if (narrow()) {
