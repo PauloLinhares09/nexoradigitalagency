@@ -853,6 +853,10 @@ ol.errs {
     }
     .slide .plate img.photo.muse {
       object-position: center top;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
     }
     .slide .plate img {
       display: block;
@@ -862,12 +866,10 @@ ol.errs {
       transform: none !important;
       object-fit: contain;
       object-position: center top;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-    }
-    .slide .plate[data-plate^="trafego"] img {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
     }
     .dra, .cover .dra, .opener-slide .dra, .sum-b .dra, .dense .dra, .close-slide .dra {
       position: relative;
