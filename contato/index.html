@@ -6,17 +6,17 @@ Por isso, pelo que acontece dentro da sua clínica, é tão importante termos fe
 <br>
 O anúncio e/ou o orgânico traz o LEAD.
             O atendimento responde, marca a consulta e não deixa o contato esfriar.
-</p> </div> <ul class="list-plain"> <li>Você vê o caminho, do LEAD até a sua cadeira de avaliação.</li><li>Quem chama no WhatsApp recebe atendimento profissional com técnicas SPIN SELLING, mesmo quando você está atendendo.</li><li>Você opera sua clínica no que ela faz de melhor. A Nexora é sua extensão como setor de TI e Vendas.</li> </ul> </div> <form class="form" id="demonstracao" method="post" action="https://formsubmit.co/ajax/contato@nexoradigitalagency.com.br" novalidate> <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"> <input type="hidden" name="utm_source" id="utm_source"> <input type="hidden" name="utm_medium" id="utm_medium"> <input type="hidden" name="utm_campaign" id="utm_campaign"> <input type="hidden" name="utm_content" id="utm_content"> <input type="hidden" name="plano" id="plano"> <input type="hidden" name="_subject" value="Agendar demonstração Nexora"> <input type="hidden" name="_template" value="table"> <input type="hidden" name="_captcha" value="false"> <input type="hidden" name="_cc" value="packapps.br@gmail.com"> <label>
+</p> </div> <ul class="list-plain"> <li>Você vê o caminho, do LEAD até a sua cadeira de avaliação.</li><li>Quem chama no WhatsApp recebe atendimento profissional com técnicas SPIN SELLING, mesmo quando você está atendendo.</li><li>Você opera sua clínica no que ela faz de melhor. A Nexora é sua extensão como setor de TI e Vendas.</li> </ul> </div> <form class="form" id="demonstracao" method="post" action="https://formsubmit.co/ajax/contato@nexoradigitalagency.com.br" novalidate> <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"> <input type="hidden" name="utm_source" id="utm_source"> <input type="hidden" name="utm_medium" id="utm_medium"> <input type="hidden" name="utm_campaign" id="utm_campaign"> <input type="hidden" name="utm_content" id="utm_content"> <input type="hidden" name="plano" id="plano"> <input type="hidden" name="_subject" value="Agendar demonstração Nexora"> <input type="hidden" name="_template" value="table"> <input type="hidden" name="_captcha" value="false"> <input type="hidden" name="_cc" value="packapps.br@gmail.com"> <input type="hidden" name="_url" value="https://nexoradigitalagency.com.br/contato/"> <input type="hidden" name="_next" value="https://nexoradigitalagency.com.br/contato/?enviado=1"> <label>
 Nome *
-<input name="nome" type="text" required autocomplete="name"> </label> <label>
+<input name="name" type="text" required autocomplete="name"> </label> <label>
 WhatsApp *
 <input name="whatsapp" type="tel" required autocomplete="tel"> </label> <label>
 E-mail *
-<input name="email_profissional" type="email" required autocomplete="email"> </label> <label>
+<input name="email" type="email" required autocomplete="email"> </label> <label>
 Clínica *
 <input name="produto_ou_marca" type="text" required> </label> <div class="consent"> <input id="consentimento_privacidade" type="checkbox" name="consentimento_privacidade" value="sim" required aria-required="true" aria-describedby="consent-privacidade-link"> <span class="consent-copy"> <label for="consentimento_privacidade">
 Li e concordo com a política de privacidade e autorizo o contato para agendar a demonstração. *
-</label> <a id="consent-privacidade-link" href="/privacidade/">Ler a política de privacidade</a> </span> </div> <button class="btn btn-primary" type="submit">Agendar demonstração</button> <p class="form-status" id="form-status" role="status"></p> </form> <script>(function(){const endpoint = "https://formsubmit.co/ajax/contato@nexoradigitalagency.com.br";
+</label> <a id="consent-privacidade-link" href="/privacidade/">Ler a política de privacidade</a> </span> </div> <button class="btn btn-primary" type="submit" id="demonstracao-enviar">Agendar demonstração</button> <p class="form-status" id="form-status" role="status"></p> </form> <script>(function(){const endpoint = "https://formsubmit.co/ajax/contato@nexoradigitalagency.com.br";
 
   const params = new URLSearchParams(window.location.search);
   ["utm_source", "utm_medium", "utm_campaign", "utm_content", "plano"].forEach((key) => {
@@ -26,6 +26,14 @@ Li e concordo com a política de privacidade e autorizo o contato para agendar a
 
   const form = document.getElementById("demonstracao");
   const status = document.getElementById("form-status");
+  const button = document.getElementById("demonstracao-enviar");
+  const sent =
+    "Mensagem enviada com sucesso. Um de nossos especialistas vai entrar em contato com você para agendar sua Demonstração. Sua clínica está mais perto do futuro dela agora.";
+
+  if (new URLSearchParams(window.location.search).get("enviado") === "1" && status) {
+    status.textContent = sent;
+    status.className = "form-status show ok";
+  }
 
   form?.addEventListener("submit", async (event) => {
     const hp = form.querySelector('input[name="company"]');
@@ -41,18 +49,35 @@ Li e concordo com a política de privacidade e autorizo o contato para agendar a
     }
 
     event.preventDefault();
-    const body = new FormData(form);
+    const fields = Object.fromEntries(new FormData(form).entries());
+    delete fields.company;
+    if (button) button.disabled = true;
+    status.textContent = "Enviando…";
+    status.className = "form-status show";
     try {
-      const res = await fetch(endpoint, { method: "POST", body, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("fail");
-      status.textContent =
-        "Mensagem enviada com sucesso. Um de nossos especialistas vai entrar em contato com você para agendar sua Demonstração. Sua clínica está mais perto do futuro dela agora.";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        referrerPolicy: "origin",
+        signal: AbortSignal.timeout(12000),
+        body: JSON.stringify({
+          ...fields,
+          message: [
+            `Nome: ${fields.name}`,
+            `WhatsApp: ${fields.whatsapp}`,
+            `E-mail: ${fields.email}`,
+            `Clínica: ${fields.produto_ou_marca}`,
+          ].join("\n"),
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || payload.success !== "true") throw new Error("fail");
+      status.textContent = sent;
       status.className = "form-status show ok";
       form.reset();
     } catch {
-      status.textContent =
-        "Não deu para enviar agora. Confira a conexão e tente de novo. Os campos continuam preenchidos.";
-      status.className = "form-status show err";
+      form.action = String(endpoint).replace("/ajax/", "/");
+      form.submit();
     }
   });
 })();</script> </div> </section><script type="module" src="/_astro/contato.astro_astro_type_script_index_0_lang.BAyysbEl.js"></script> </main> <footer class="site-footer"> <div class="wrap footer-grid"> <div> <a class="logo-lockup footer-logo" href="/" aria-label="Nexora Digital Agency, início"> <span class="logo-row"> <img class="logo-icon" src="/brand/nexora_logo_icon_on_ink.svg" width="200" height="208" alt=""> <img class="logo-word" src="/brand/nexora_wordmark_on_ink.svg" width="560" height="100" alt=""> </span> <span class="catchphrase catchphrase-on-ink">O cliente certo, nós te entregamos. O segredo, não!</span> </a> <p class="footer-copy">
